@@ -4,19 +4,36 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf7f2">
 <title>Biblioteka</title>
+<script>try{var __t=localStorage.getItem("bibliotekaTheme");if(__t&&__t!=="auto")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#faf7f2;--card:#fff;--fg:#2b2622;--mute:#7a716a;--acc:#9a4d2e;--ok:#1f7a4d;--okbg:#e3f4ea;--warn:#a65a00;--warnbg:#fdf0dc;--err:#b3261e;--errbg:#fbe5e3;--line:#e6dfd5}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a17;--card:#27231f;--fg:#f1ebe3;--mute:#a79d93;--acc:#e0916e;--ok:#6fd3a0;--okbg:#17352a;--warn:#f0b35a;--warnbg:#3a2c14;--err:#f28b82;--errbg:#3d1f1d;--line:#3a352f}}
-:root[data-theme="dark"]{--bg:#1d1a17;--card:#27231f;--fg:#f1ebe3;--mute:#a79d93;--acc:#e0916e;--ok:#6fd3a0;--okbg:#17352a;--warn:#f0b35a;--warnbg:#3a2c14;--err:#f28b82;--errbg:#3d1f1d;--line:#3a352f}
+--bg:#faf7f2;--card:#fff;--fg:#2b2622;--mute:#7a716a;--acc:#9a4d2e;--acc2:#1f7a4d;--onacc:#fff;--ok:#1f7a4d;--okbg:#e3f4ea;--warn:#a65a00;--warnbg:#fdf0dc;--err:#b3261e;--errbg:#fbe5e3;--line:#e6dfd5}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#1d1a17;--card:#27231f;--fg:#f1ebe3;--mute:#a79d93;--acc:#e0916e;--acc2:#6fd3a0;--onacc:#1d1a17;--ok:#6fd3a0;--okbg:#17352a;--warn:#f0b35a;--warnbg:#3a2c14;--err:#f28b82;--errbg:#3d1f1d;--line:#3a352f}}
+:root[data-theme="terakota"]{--bg:#faf7f2;--card:#fff;--fg:#2b2622;--mute:#7a716a;--acc:#9a4d2e;--acc2:#1f7a4d;--onacc:#fff;--ok:#1f7a4d;--okbg:#e3f4ea;--warn:#a65a00;--warnbg:#fdf0dc;--err:#b3261e;--errbg:#fbe5e3;--line:#e6dfd5}
+:root[data-theme="kino"]{color-scheme:dark;--bg:#1d1a17;--card:#27231f;--fg:#f1ebe3;--mute:#a79d93;--acc:#e0916e;--acc2:#6fd3a0;--onacc:#1d1a17;--ok:#6fd3a0;--okbg:#17352a;--warn:#f0b35a;--warnbg:#3a2c14;--err:#f28b82;--errbg:#3d1f1d;--line:#3a352f}
+:root[data-theme="granat"]{--bg:#f4f6fa;--card:#fff;--fg:#1c2433;--mute:#667085;--acc:#1f3a68;--acc2:#c8962b;--onacc:#fff;--ok:#1f7a4d;--okbg:#e3f4ea;--warn:#9a6700;--warnbg:#fdf2d6;--err:#b3261e;--errbg:#fbe5e3;--line:#dde3ee}
+:root[data-theme="kurtyna"]{--bg:#faf5f4;--card:#fff;--fg:#2a1f20;--mute:#7d6b6d;--acc:#8c1d2f;--acc2:#c8962b;--onacc:#fff;--ok:#1f6f4a;--okbg:#e3f2ea;--warn:#a65a00;--warnbg:#fdf0dc;--err:#c0392b;--errbg:#fbe5e3;--line:#eadcdc}
+:root[data-theme="las"]{--bg:#f3f6f1;--card:#fff;--fg:#1f2a22;--mute:#66756a;--acc:#2f6b4f;--acc2:#c9822b;--onacc:#fff;--ok:#1f7a4d;--okbg:#e3f4ea;--warn:#a65a00;--warnbg:#fdf0dc;--err:#b3261e;--errbg:#fbe5e3;--line:#dbe4d8}
+:root[data-theme="morski"]{--bg:#f1f7f7;--card:#fff;--fg:#1b2b2d;--mute:#62797c;--acc:#1f6f78;--acc2:#d1633f;--onacc:#fff;--ok:#1f7a4d;--okbg:#e3f4ea;--warn:#a65a00;--warnbg:#fdf0dc;--err:#b3261e;--errbg:#fbe5e3;--line:#d8e6e7}
+:root[data-theme="grafit"]{color-scheme:dark;--bg:#000;--card:#121212;--fg:#f2f2f2;--mute:#9a9a9a;--acc:#f0b35a;--acc2:#6fd3a0;--onacc:#1a1200;--ok:#6fd3a0;--okbg:#0f2a20;--warn:#f0b35a;--warnbg:#2a2110;--err:#f28b82;--errbg:#2f1a19;--line:#2a2a2a}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Georgia,"Times New Roman",serif}
 main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
 h1{font-size:1.6rem;margin:0 0 4px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tbtn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--acc);border-radius:999px;padding:6px 12px;font:600 .8rem system-ui,sans-serif;cursor:pointer}
+#themePanel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 14px}
+.thm{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:9px 11px;font:.85rem system-ui,sans-serif;cursor:pointer}
+.thm.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.sw{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(128,128,128,.35);position:relative;overflow:hidden}
+.sw i{position:absolute;left:0;right:0;bottom:0;height:50%}
+.thm small{display:block;color:var(--mute);font-size:.72rem}
 .sub{color:var(--mute);margin:0 0 18px;font-size:.95rem}
+#foot{text-align:center;color:var(--mute);font:.8rem system-ui,sans-serif;padding:4px 16px 28px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
-.btn{display:block;width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:600 1rem system-ui,sans-serif;text-align:center;cursor:pointer;box-sizing:border-box}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--onacc);font:600 1rem system-ui,sans-serif;text-align:center;cursor:pointer;box-sizing:border-box}
 .btn.sec{background:transparent;color:var(--acc);border:1px solid var(--acc);margin-top:10px}
 .btn:disabled{opacity:.5}
 label{display:block;font:600 .8rem system-ui,sans-serif;color:var(--mute);margin:14px 0 4px;text-transform:uppercase;letter-spacing:.04em}
@@ -32,7 +49,7 @@ ul.gb{margin:6px 0 0 14px;border-left:2px solid var(--line);padding-left:12px}
 ul.gb li{padding:6px 0;border:0}
 .rate{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;font:.8rem system-ui,sans-serif;color:var(--mute)}
 .rb{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:.8rem system-ui,sans-serif;cursor:pointer;padding:0}
-.rb.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.rb.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 details>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px}
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"▸";color:var(--mute)}
@@ -79,7 +96,7 @@ svg.yc{width:100%;max-width:640px;height:auto;display:block}
 .mb{border:0;background:transparent;color:inherit;cursor:pointer;padding:0 2px;font-size:.85rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .chip{border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:999px;padding:5px 12px;font:.85rem system-ui,sans-serif;cursor:pointer}
-.chip.on{background:var(--acc);color:#fff}
+.chip.on{background:var(--acc);color:var(--onacc)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;font:.85rem system-ui,sans-serif;color:var(--mute)}
 .empty{color:var(--mute)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -93,7 +110,7 @@ svg.yc{width:100%;max-width:640px;height:auto;display:block}
 .actions{display:block}
 @media (hover:hover){
   .btn:not(:disabled):hover{filter:brightness(1.1)}
-  .chip:hover{background:var(--acc);color:#fff}
+  .chip:hover{background:var(--acc);color:var(--onacc)}
   #list li:hover,#results li:hover{background:color-mix(in srgb,var(--acc) 5%,transparent)}
   summary:hover .st{text-decoration:underline;text-decoration-color:var(--line)}
 }
@@ -137,7 +154,8 @@ svg.yc{width:100%;max-width:640px;height:auto;display:block}
 <body>
 <main>
   <div class="top">
-  <h1>🎬 Biblioteka</h1>
+  <div class="hrow"><h1>🎬 Biblioteka</h1><button type="button" id="themeBtn" class="tbtn" aria-expanded="false">🎨 Motyw</button></div>
+  <div id="themePanel" style="display:none"></div>
   <p class="sub">Wpisz tytuł filmu lub serialu – sprawdzę, czy jest już w bazie, albo dodam go do biblioteki.</p>
   <p class="sub" id="dbMode" style="display:none"></p>
   <div class="msg warn" id="wipeBox"></div>
@@ -229,6 +247,7 @@ svg.yc{width:100%;max-width:640px;height:auto;display:block}
     <button class="btn sec" id="backStats2" type="button" style="margin-top:22px">← Wróć do biblioteki</button>
   </div>
 </main>
+<footer id="foot">© 2026 Maciej Leciejewski · Biblioteka · wersja <span id="ver"></span> (<span id="verDate"></span>)</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
@@ -612,6 +631,40 @@ svg.yc{width:100%;max-width:640px;height:auto;display:block}
   }
   function countBy(rows,fn){var m={};rows.forEach(function(r){var k=fn(r);if(k)m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return {label:k,value:m[k]}}).sort(function(a,b){return b.value-a.value||a.label.localeCompare(b.label,"pl")})}
 
+
+  var THEMES=[
+    {id:"auto",name:"Automatycznie",desc:"jak w systemie",bg:"#faf7f2",acc:"#9a4d2e",bg2:"#1d1a17"},
+    {id:"terakota",name:"Terakota",desc:"ciepły, jasny",bg:"#faf7f2",acc:"#9a4d2e"},
+    {id:"kino",name:"Kino nocą",desc:"ciemny",bg:"#1d1a17",acc:"#e0916e"},
+    {id:"granat",name:"Granat i złoto",desc:"klasyczny, jasny",bg:"#f4f6fa",acc:"#1f3a68"},
+    {id:"kurtyna",name:"Czerwona kurtyna",desc:"bordo, jasny",bg:"#faf5f4",acc:"#8c1d2f"},
+    {id:"las",name:"Leśna zieleń",desc:"spokojny, jasny",bg:"#f3f6f1",acc:"#2f6b4f"},
+    {id:"morski",name:"Morski",desc:"turkus, jasny",bg:"#f1f7f7",acc:"#1f6f78"},
+    {id:"grafit",name:"Grafit (AMOLED)",desc:"czarny, ciemny",bg:"#000000",acc:"#f0b35a"}
+  ];
+  function themeGet(){try{return localStorage.getItem("bibliotekaTheme")||"auto"}catch(e){return "auto"}}
+  function themeApply(id,save){
+    if(!THEMES.some(function(t){return t.id===id}))id="auto";
+    if(id==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",id);
+    if(save){try{localStorage.setItem("bibliotekaTheme",id)}catch(e){}}
+    try{var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()||"#faf7f2")}catch(e){}
+    themeBuild();
+  }
+  function themeBuild(){
+    var p=$("themePanel"),cur=themeGet();p.innerHTML="";
+    THEMES.forEach(function(t){
+      var b=document.createElement("button");b.type="button";b.className="thm"+(t.id===cur?" on":"");
+      var sw=document.createElement("span");sw.className="sw";sw.style.background=t.bg;
+      if(t.bg2){var h=document.createElement("i");h.style.background=t.bg2;h.style.height="100%";h.style.left="50%";h.style.top="0";sw.appendChild(h)}
+      var a=document.createElement("i");a.style.background=t.acc;a.style.height="45%";a.style.left="20%";a.style.right="20%";a.style.bottom="0";a.style.borderRadius="6px 6px 0 0";sw.appendChild(a);
+      var tx=document.createElement("span");tx.textContent=(t.id===cur?"✓ ":"")+t.name;var sm=document.createElement("small");sm.textContent=t.desc;tx.appendChild(sm);
+      b.appendChild(sw);b.appendChild(tx);b.onclick=function(){themeApply(t.id,true)};p.appendChild(b);
+    });
+  }
+  $("themeBtn").onclick=function(){var p=$("themePanel"),on=p.style.display==="none";p.style.display=on?"grid":"none";$("themeBtn").setAttribute("aria-expanded",on?"true":"false");if(on)themeBuild()};
+  themeApply(themeGet(),false);
+  var APP_VERSION="1.1.0", APP_DATE="2026-11-29";
+  $("ver").textContent=APP_VERSION;$("verDate").textContent=APP_DATE.split("-").reverse().join(".");$("foot").title="Opublikowano: "+APP_DATE;
   var statsPushed=false;
   function showStats(on){
     ["addCard","statCard","listCard","searchCard"].forEach(function(id){$(id).style.display=on?"none":""});
@@ -747,8 +800,8 @@ svg.yc{width:100%;max-width:640px;height:auto;display:block}
     // wykresy roczne
     var yasc=ys.slice().sort(function(a,b){return a-b}),rowOf={};trs.forEach(function(t){if(t.y)rowOf[t.y]=t});
     var wrap=el("div","rcharts");
-    wrap.appendChild(yearChart("Liczba tytułów wg roku (dom vs kino)",yasc,[{name:"Dom",color:"var(--acc)",v:yasc.map(function(y){return rowOf[y].d})},{name:"Kino",color:"var(--ok)",v:yasc.map(function(y){return rowOf[y].k})}],{kind:"bar",min:0,nice:true,step:20}));
-    wrap.appendChild(yearChart("Średnie oceny w poszczególnych latach (Michał vs Aga)",yasc,[{name:"Michał",color:"var(--acc)",v:yasc.map(function(y){return rowOf[y].sm})},{name:"Aga",color:"var(--ok)",v:yasc.map(function(y){return rowOf[y].sa})}],{kind:"line",min:4,max:10,step:1}));
+    wrap.appendChild(yearChart("Liczba tytułów wg roku (dom vs kino)",yasc,[{name:"Dom",color:"var(--acc)",v:yasc.map(function(y){return rowOf[y].d})},{name:"Kino",color:"var(--acc2)",v:yasc.map(function(y){return rowOf[y].k})}],{kind:"bar",min:0,nice:true,step:20}));
+    wrap.appendChild(yearChart("Średnie oceny w poszczególnych latach (Michał vs Aga)",yasc,[{name:"Michał",color:"var(--acc)",v:yasc.map(function(y){return rowOf[y].sm})},{name:"Aga",color:"var(--acc2)",v:yasc.map(function(y){return rowOf[y].sa})}],{kind:"line",min:4,max:10,step:1}));
     box.appendChild(wrap);
     // 2 i 3
     function ttl(r){return r.title+(r.season>0?" s"+(r.season<10?"0":"")+r.season:"")}
@@ -866,7 +919,7 @@ svg.yc{width:100%;max-width:640px;height:auto;display:block}
     var assigned=ot.razem+ot.M+ot.A;
     s10.appendChild(el("p","rnote","Wspólnie obejrzeliście "+ot.razem+" z "+assigned+" przypisanych pozycji ("+pS(ot.razem,assigned)+"); samodzielnie: Michał "+ot.M+", Aga "+ot.A+"."+(ot.brak?" Bez przypisanej osoby: "+ot.brak+".":"")));
     var sv10=tys.filter(function(y){return ty[y].some(function(r){return who2(r)!=="brak"})});
-    if(sv10.length>=2)s10.appendChild(yearChart("Udział pozycji oglądanych razem (%)",sv10,[{name:"% razem",color:"var(--ok)",v:sv10.map(function(y){var g=ty[y].filter(function(r){return who2(r)!=="brak"});return Math.round(g.filter(function(r){return who2(r)==="razem"}).length/g.length*100)})}],{kind:"line",min:0,max:100,step:20}));
+    if(sv10.length>=2)s10.appendChild(yearChart("Udział pozycji oglądanych razem (%)",sv10,[{name:"% razem",color:"var(--acc2)",v:sv10.map(function(y){var g=ty[y].filter(function(r){return who2(r)!=="brak"});return Math.round(g.filter(function(r){return who2(r)==="razem"}).length/g.length*100)})}],{kind:"line",min:0,max:100,step:20}));
     box.appendChild(s10);
   }
   var manageOn={category:false,platform:false,viewers:false}, lastCats=[], lastPlats=[];
