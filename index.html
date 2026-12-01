@@ -22,7 +22,9 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Georgia,"Times New Roman",serif}
 main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
 h1{font-size:1.6rem;margin:0 0 4px}
-.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hrow h1{margin-right:auto}
+.hbtns{flex-wrap:wrap}
 .tbtn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--acc);border-radius:999px;padding:6px 12px;font:600 .8rem system-ui,sans-serif;cursor:pointer}
 #themePanel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 14px}
 .thm{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:9px 11px;font:.85rem system-ui,sans-serif;cursor:pointer}
@@ -131,7 +133,25 @@ svg.yc{width:100%;max-width:640px;height:auto;display:block}
   .actions .btn{flex:1;margin-top:10px}
   #loginCard{max-width:460px}
 }
-body.onPage #addCard,body.onPage #statCard,body.onPage #listCard,body.onPage #searchCard,body.onPage #recentCard,body.onPage #watchCard,body.onPage #openAdd{display:none!important}
+body.onPage #addCard,body.onPage #statCard,body.onPage #listCard,body.onPage #searchCard,body.onPage #recentCard,body.onPage #watchCard,body.onPage #platCard,body.onPage #openAdd{display:none!important}
+
+/* strona tytułowa i tryb książek */
+#landing{display:none;max-width:760px;margin:0 auto;padding:8vh 18px 0;text-align:center}
+body.landing #landing{display:block}
+body.landing main{display:none}
+#landing .hero{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 14px}
+#landing h1{font-size:2.3rem;margin:0 0 6px}
+#landing p.lead{color:var(--mute);margin:0 0 28px;font:1rem system-ui,sans-serif}
+#landing .picks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#landing .pick{display:block;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 18px;cursor:pointer;color:var(--fg);font:inherit;transition:transform .12s,border-color .12s,box-shadow .12s}
+#landing .pick:hover,#landing .pick:focus-visible{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 8px 24px rgba(0,0,0,.12);outline:none}
+#landing .pick .em{display:block;font-size:3.2rem;line-height:1.1;margin-bottom:10px}
+#landing .pick b{display:block;font-size:1.3rem;margin-bottom:6px;color:var(--acc)}
+#landing .pick span.d{display:block;color:var(--mute);font:.9rem system-ui,sans-serif}
+@media(max-width:560px){#landing .picks{grid-template-columns:1fr}#landing{padding-top:5vh}}
+body.book #lblType,body.book #typeBox,body.book #lblPlace,body.book #placeBox,
+body.book label[for=season],body.book #season,body.book label[for=plat],body.book #platChips,body.book #plat,body.book label[for=fw],body.book #fw,
+body.book #fType,body.book #fPlace,body.book #wType,body.book #wFilter,body.book #platCard,body.book #stSerialBox{display:none!important}
 .hbtns{display:flex;gap:8px;flex:none}
 .tbtn.new{position:relative}
 .tbtn.new::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--err);border:2px solid var(--bg)}
@@ -157,6 +177,8 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
 #dupHint{margin-top:6px}
 #dupHint .msg{display:block;margin:6px 0 0;font-size:.85rem}
 .flt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.flt{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}
+.hrow{margin-bottom:8px}
 .flt select,.wadd select{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:.9rem system-ui,sans-serif;min-width:0}
 #fClear{display:inline-block;margin-top:10px;font:.85rem system-ui,sans-serif;color:var(--acc)}
 .wadd{display:flex;gap:8px;margin-top:10px}
@@ -213,10 +235,62 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
 }
 </style>
 </head>
-<body>
+<body class="landing">
+<div id="landing">
+  <svg class="hero" viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stos książek i rolka filmu">
+  <ellipse cx="260" cy="172" rx="230" ry="9" fill="var(--line)" opacity=".7"/>
+  <!-- gwiazdki -->
+  <g fill="var(--acc2)" opacity=".85">
+    <path d="M262 26l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M96 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M432 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+  </g>
+  <!-- książki: półka z pionowymi tomami -->
+  <g>
+    <rect x="52" y="78" width="26" height="94" rx="3" fill="var(--acc)"/><rect x="52" y="96" width="26" height="5" fill="var(--card)" opacity=".55"/><rect x="52" y="146" width="26" height="5" fill="var(--card)" opacity=".55"/>
+    <rect x="80" y="62" width="30" height="110" rx="3" fill="var(--acc2)"/><rect x="80" y="82" width="30" height="5" fill="var(--card)" opacity=".55"/><rect x="80" y="152" width="30" height="5" fill="var(--card)" opacity=".55"/>
+    <rect x="112" y="88" width="24" height="84" rx="3" fill="var(--fg)" opacity=".8"/><rect x="112" y="104" width="24" height="4" fill="var(--card)" opacity=".5"/>
+    <rect x="138" y="70" width="28" height="102" rx="3" fill="var(--acc)" opacity=".75"/><rect x="138" y="90" width="28" height="5" fill="var(--card)" opacity=".55"/><rect x="138" y="150" width="28" height="5" fill="var(--card)" opacity=".55"/>
+    <!-- przechylona książka -->
+    <g transform="rotate(14 190 172)"><rect x="176" y="84" width="26" height="88" rx="3" fill="var(--acc2)" opacity=".8"/><rect x="176" y="104" width="26" height="5" fill="var(--card)" opacity=".55"/></g>
+    <!-- leżący stos -->
+  </g>
+  <!-- otwarta książka z zakładką -->
+  <g transform="translate(206 112)">
+    <path d="M0 40 Q32 28 60 40 L60 8 Q32 -4 0 8z" fill="var(--card)" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M60 40 Q88 28 120 40 L120 8 Q88 -4 60 8z" fill="var(--card)" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>
+    <g stroke="var(--line)" stroke-width="2" stroke-linecap="round"><path d="M10 16h40M10 24h36M70 16h40M70 24h34"/></g>
+    <path d="M60 8v32" stroke="var(--acc)" stroke-width="2.5"/><path d="M92 -4v22l5-4 5 4V-2z" fill="var(--acc2)"/>
+  </g>
+  <!-- rolka filmu -->
+  <g transform="translate(414 96)">
+    <circle r="58" fill="var(--card)" stroke="var(--acc)" stroke-width="4"/>
+    <circle r="12" fill="var(--acc)"/><circle r="5" fill="var(--card)"/>
+    <g fill="var(--bg)" stroke="var(--acc)" stroke-width="3">
+      <circle cx="0" cy="-33" r="11"/><circle cx="31" cy="-10" r="11"/><circle cx="19" cy="27" r="11"/><circle cx="-19" cy="27" r="11"/><circle cx="-31" cy="-10" r="11"/>
+    </g>
+  </g>
+  <!-- taśma filmowa -->
+  <g>
+    <path d="M452 146 C478 154 492 164 504 154 C516 144 502 130 488 135" fill="none" stroke="var(--fg)" stroke-width="22" stroke-linecap="round" opacity=".85"/>
+    <path d="M452 146 C478 154 492 164 504 154 C516 144 502 130 488 135" fill="none" stroke="var(--card)" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round" opacity=".9"/>
+  </g>
+  <!-- klaps -->
+  <g transform="translate(332 128) rotate(-6)">
+    <rect x="0" y="12" width="46" height="30" rx="3" fill="var(--fg)" opacity=".88"/>
+    <path d="M0 12l6-12h46l-6 12z" fill="var(--acc2)"/>
+    <path d="M12 12l6-12M26 12l6-12M40 12l6-12" stroke="var(--fg)" stroke-width="4"/>
+    <path d="M8 26h30M8 34h20" stroke="var(--card)" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>
+  <h1>📚🎬 Biblioteka</h1>
+  <p class="lead">Wybierz bazę, do której chcesz przejść.</p>
+  <div class="picks">
+    <button type="button" class="pick" id="pickFilm"><span class="em">🎬</span><b>Filmy i seriale</b><span class="d">oceny Agi i Michała, kino i platformy, analizy</span></button>
+    <button type="button" class="pick" id="pickBook"><span class="em">📚</span><b>Książki</b><span class="d">oceny Agi, Michała i Poli, analizy i raporty</span></button>
+  </div>
+</div>
 <main>
   <div class="top">
-  <div class="hrow"><h1>🎬 Biblioteka</h1><div class="hbtns"><button type="button" id="newBtn" class="tbtn">🆕 Co nowego</button><button type="button" id="themeBtn" class="tbtn" aria-expanded="false">🎨 Motyw</button></div></div>
+  <div class="hrow"><h1>🎬 Biblioteka</h1><div class="hbtns"><button type="button" id="newBtn" class="tbtn">🆕 Co nowego</button><button type="button" id="modeBtn" class="tbtn" title="Wróć do wyboru bazy">🏠 Wybór bazy</button><button type="button" id="themeBtn" class="tbtn" aria-expanded="false">🎨 Motyw</button></div></div>
   <div id="themePanel" style="display:none"></div>
   <p class="sub">Wpisz tytuł filmu lub serialu – sprawdzę, czy jest już w bazie, albo dodam go do biblioteki.</p>
   <p class="sub" id="dbMode" style="display:none"></p>
@@ -251,12 +325,12 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
       <div id="dupHint"></div>
       <label for="author">Reżyser / twórca serialu</label>
       <input type="text" id="author">
-      <label>Rodzaj</label>
+      <label id="lblType">Rodzaj</label>
       <div id="typeBox" class="chips"></div>
       <label>Kto ogląda <a href="#" class="mg" data-f="viewers">✏️ zarządzaj</a></label>
       <div id="viewBox" class="chips"></div>
       <div id="pRateBox"></div>
-      <label>Gdzie oglądane</label>
+      <label id="lblPlace">Gdzie oglądane</label>
       <div id="placeBox" class="chips"></div>
       <label for="wyear">Rok obejrzenia (puste = bieżący rok)</label>
       <input type="text" id="wyear" inputmode="numeric" maxlength="4" placeholder="np. 2026">
@@ -288,7 +362,7 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
       <div class="stat"><b id="stMonth">0</b><span id="stMonthL">średnia ocena</span></div>
       <div class="stat"><b id="stYear">0</b><span id="stYearL">w tym roku</span></div>
       <div class="stat"><b id="stFilm">0</b><span>filmów w bazie</span></div>
-      <div class="stat"><b id="stSerial">0</b><span>seriali w bazie</span></div>
+      <div class="stat" id="stSerialBox"><b id="stSerial">0</b><span>seriali w bazie</span></div>
     </div>
     <div id="goalBox"></div>
     <button class="btn sec" id="openStats" type="button" style="margin-top:14px">📊 Analizy, wykresy i raporty →</button>
@@ -408,6 +482,7 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
     $("baseRow").style.display=withBase?"block":"none";
     var m=$("pwMsg");if(msg){m.className="msg err";m.textContent=msg;m.style.display="block"}else m.style.display="none";
   }
+  var MODE="", BOOK=false, PFX="";
   function makeRemoteDb(){
     async function call(method,url,body){
       var h={};if(token)h["Authorization"]="Bearer "+token;
@@ -418,9 +493,10 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
       if(!r.ok){var e=new Error("Błąd serwera ("+r.status+")");e.code=r.status===429?"resource_exhausted":"unavailable";throw e}
       return r.json();
     }
-    function snapOf(rows){return {size:rows.length,docs:rows.map(function(d){return {id:d.id,data:function(){return JSON.parse(JSON.stringify(d.data))}}})}}
+    function mine(id){return BOOK?id.indexOf(PFX)===0:id.indexOf("k:")!==0}
+    function snapOf(rows){rows=rows.filter(function(d){return mine(d.id)});return {size:rows.length,docs:rows.map(function(d){return {id:BOOK?d.id.slice(PFX.length):d.id,data:function(){return JSON.parse(JSON.stringify(d.data))}}})}}
     function docRef(id){
-      var u="api/docs/"+encodeURIComponent(id);
+      var u="api/docs/"+encodeURIComponent(PFX+id);
       return {
         get:async function(){var d=await call("GET",u);return {exists:d!==null,id:id,data:function(){return d===null?undefined:JSON.parse(JSON.stringify(d))}}},
         set:async function(x){await call("PUT",u,x)},
@@ -433,7 +509,7 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
       where:function(f,op,v){return query(Object.assign({},st,{gf:f,gv:v}))},
       limit:function(n){return query(Object.assign({},st,{lim:n}))},
       get:async function(){
-        var u="api/docs?limit="+(st.lim||1000)+(st.ord?"&orderBy="+encodeURIComponent(st.ord):"")+(st.gf?"&gteField="+encodeURIComponent(st.gf)+"&gte="+encodeURIComponent(st.gv):"");
+        var u="api/docs?limit="+(st.lim||1000)+(BOOK?"&prefix="+encodeURIComponent(PFX):"&notPrefix=k%3A")+(st.ord?"&orderBy="+encodeURIComponent(st.ord):"")+(st.gf?"&gteField="+encodeURIComponent(st.gf)+"&gte="+encodeURIComponent(st.gv):"");
         return snapOf(await call("GET",u));
       },
       doc:docRef
@@ -552,8 +628,69 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
     }
   }
 
+
+  // ---------- tryb „Książki”: podmiana tekstów interfejsu ----------
+  var BOOK_TX=[
+    ["🎬 Biblioteka","📚 Biblioteka książek"],
+    ["Wpisz tytuł filmu lub serialu – sprawdzę, czy jest już w bazie, albo dodam go do biblioteki.","Wpisz tytuł książki – sprawdzę, czy jest już w bazie, albo dodam ją do biblioteki."],
+    ["Dodaj film lub serial","Dodaj książkę"],
+    ["Zapisz bez reżysera","Zapisz bez autora"],
+    ["Reżyser / twórca serialu","Autor"],["Reżyser / twórca","Autor"],["Dane reżysera","Dane autora"],
+    ["Znajdź reżysera","Znajdź autora"],["Szukam reżysera","Szukam autora"],
+    ["Nie udało się ustalić reżysera","Nie udało się ustalić autora"],["Znaleziono reżysera","Znaleziono autora"],
+    ["Dodaj z reżyserem","Dodaj z autorem"],["Reżysera nie udało się ustalić","Autora nie udało się ustalić"],
+    ["Uzupełniono reżysera","Uzupełniono autora"],["Dodano reżysera","Dodano autora"],
+    ["Zapisano reżysera","Zapisano autora"],["Nie udało się zapisać reżysera","Nie udało się zapisać autora"],
+    ["tytuł, reżyser, gatunek, platforma…","tytuł, autor, gatunek…"],
+    ["Kto ogląda","Kto czyta"],
+    ["Rok obejrzenia (puste = bieżący rok)","Rok przeczytania (puste = bieżący rok)"],
+    ["Rok obejrzenia","Rok przeczytania"],["roku obejrzenia","roku przeczytania"],
+    ["Obejrzano:","Przeczytano:"],["Obejrzana w roku","Przeczytana w roku"],["· obejrzano","· przeczytano"],
+    ["Obejrzane w kolejnych latach","Przeczytane w kolejnych latach"],
+    ["Wspólnie obejrzeliście","Wspólnie przeczytaliście"],["✅ Obejrzane","✅ Przeczytane"],
+    ["Do obejrzenia","Do przeczytania"],["Dziś oglądamy","Dziś czytamy"],
+    ["kto oglądał i gdzie","kto czytał"],
+    ["Rok produkcji","Rok wydania"],
+    ["tytuł oryginalny, rok produkcji, sezon, gatunek, platforma, Filmweb","tytuł oryginalny, rok wydania, gatunek"],
+    ["filmów w bazie","książek w bazie"],
+    ["pozycji oglądanych razem","pozycji czytanych razem"],["Kto z kim ogląda","Kto z kim czyta"],["Wspólne seanse","Wspólne lektury"],
+    ["aby zobaczyć filmotekę","aby zobaczyć bibliotekę książek"],
+    ["dopisz filmy i seriale, które chcecie obejrzeć","dopisz książki, które chcecie przeczytać"],
+    ["tytuł, np. Dune (2021)","tytuł, np. Dziady"],
+    ["Wpisz tytuł","Wpisz tytuł"],
+    ["Wylosuj","Wylosuj"]
+  ];
+  var BOOK_EXACT={"Ogląda":"Czyta","Obejrzane":"Przeczytane"};
+  function bookTx(t){
+    if(!t||!BOOK)return t;
+    if(BOOK_EXACT.hasOwnProperty(t))return BOOK_EXACT[t];
+    var o=t;for(var i=0;i<BOOK_TX.length;i++){var a=BOOK_TX[i];if(o.indexOf(a[0])>=0&&a[0]!==a[1])o=o.split(a[0]).join(a[1])}
+    return o;
+  }
+  var TXA=["placeholder","title","aria-label"];
+  function txSkip(n){var e=n.nodeType===1?n:n.parentNode;return !e||!e.closest||!!e.closest("#historyPage,#landing,script,style,textarea")}
+  function txNode(n){
+    if(n.nodeType===3){if(txSkip(n))return;var v=bookTx(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+    if(n.nodeType!==1||txSkip(n))return;
+    TXA.forEach(function(a){if(n.hasAttribute(a)){var v=n.getAttribute(a),w=bookTx(v);if(w!==v)n.setAttribute(a,w)}});
+    for(var c=n.firstChild;c;c=c.nextSibling)txNode(c);
+  }
+  var txObs=null;
+  function startTx(){
+    if(txObs)return;
+    txNode(document.body);
+    txObs=new MutationObserver(function(ms){
+      ms.forEach(function(m){
+        if(m.type==="characterData")txNode(m.target);
+        else if(m.type==="attributes")txNode(m.target);
+        else m.addedNodes.forEach(txNode);
+      });
+    });
+    txObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TXA});
+  }
+
   var allRows=[], newType="", newPlace="";
-  function setType(t){newType=t;Array.prototype.forEach.call($("typeBox").children,function(b){b.classList.toggle("on",b.textContent===t)})}
+  function setType(t){if(BOOK)t="Książka";newType=t;Array.prototype.forEach.call($("typeBox").children,function(b){b.classList.toggle("on",b.textContent===t)})}
   function setPlace(t){newPlace=t;Array.prototype.forEach.call($("placeBox").children,function(b){b.classList.toggle("on",b.textContent===t)})}
   function buildPlace(){var box=$("placeBox");["Dom","Kino"].forEach(function(t){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.onclick=function(){setPlace(newPlace===t?"":t)};box.appendChild(b)})}
   function curWYear(){var y=parseInt($("wyear").value,10);return (y>=1850&&y<=2100)?y:new Date().getFullYear()}
@@ -561,7 +698,7 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
   function docId(title,year,season){return slug(title)+(year>0?"-"+year:"")+(season>0?"-s"+season:"")}
   function normType(t){t=String(t||"").toLowerCase();return t.indexOf("serial")===0?"Serial":(t==="film"?"Film":"")}
   var groupMode="person", openGroups={};
-  var GROUPS=[["person","👤 Po osobie"],["platform","📡 Po platformie"],["month","📅 Po roku obejrzenia"],["place","🏠 Dom / kino"],["rating","⭐ Po ocenie"]];
+  var GROUPS0=[["person","👤 Po osobie"],["platform","📡 Po platformie"],["month","📅 Po roku obejrzenia"],["place","🏠 Dom / kino"],["rating","⭐ Po ocenie"]], GROUPS=GROUPS0;
   function buildGroup(){
     var box=$("groupBox");box.innerHTML="";
     GROUPS.forEach(function(g){
@@ -678,7 +815,7 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
           var sr=document.createElement("span");sr.className="sr";var ovr=ovn(r);sr.textContent=ovr!==null?"⭐ "+String(ovr).replace(".",",")+"/10":"–";
           sm.appendChild(st);sm.appendChild(sr);det.appendChild(sm);
           var d=document.createElement("div");d.className="row";
-          if(r.type){var tp=document.createElement("span");tp.textContent=(r.type==="Serial"?"📺 ":"🎞 ")+r.type;d.appendChild(tp)}
+          if(r.type&&!BOOK){var tp=document.createElement("span");tp.textContent=(r.type==="Serial"?"📺 ":"🎞 ")+r.type;d.appendChild(tp)}
           if(r.originalTitle&&norm(r.originalTitle)!==norm(r.title)){var ot=document.createElement("span");ot.textContent="🌐 "+r.originalTitle;d.appendChild(ot)}
           if(r.author){var di=document.createElement("span");di.textContent="🎬 "+r.author;d.appendChild(di)}
           var dt=document.createElement("span");dt.textContent=r.watchedYear>0?"📅 Obejrzano: "+r.watchedYear:"📅 "+fmt(r.scannedAt||r.addedAt);d.appendChild(dt);
@@ -691,7 +828,7 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
           
           if(r.filmweb>0){var fw=document.createElement("span");fw.textContent="🎞 Filmweb: "+String(r.filmweb).replace(".",",")+"/10";d.appendChild(fw)}
           if(!r.author){var fb=document.createElement("a");fb.href="#";fb.style.color="var(--acc)";fb.textContent="🔎 Znajdź reżysera";fb.onclick=(function(row){return function(ev){ev.preventDefault();findAuthor(row)}})(r);d.appendChild(fb)}
-          var fl=document.createElement("a");fl.href=safeUrl(r.filmwebUrl)||"https://www.filmweb.pl/search?q="+encodeURIComponent(r.title+(r.year>0?" "+r.year:""));fl.target="_blank";fl.rel="noopener";fl.style.color="var(--acc)";fl.textContent="Filmweb ↗";d.appendChild(fl);
+          var fl=document.createElement("a");fl.href=BOOK?"https://lubimyczytac.pl/szukaj/ksiazki?phrase="+encodeURIComponent(r.title+(r.author?" "+r.author:"")):(safeUrl(r.filmwebUrl)||"https://www.filmweb.pl/search?q="+encodeURIComponent(r.title+(r.year>0?" "+r.year:"")));fl.target="_blank";fl.rel="noopener";fl.style.color="var(--acc)";fl.textContent=BOOK?"lubimyczytac.pl ↗":"Filmweb ↗";d.appendChild(fl);
           if(safeUrl(r.imdbUrl)){var il=document.createElement("a");il.href=safeUrl(r.imdbUrl);il.target="_blank";il.rel="noopener";il.style.color="var(--acc)";il.textContent="IMDb ↗";d.appendChild(il)}
           var ea=document.createElement("a");ea.href="#";ea.style.color="var(--acc)";ea.textContent="✏️ Edytuj";ea.onclick=(function(row,el){return function(ev){ev.preventDefault();inlineEdit(el,row)}})(r,bi);d.appendChild(ea);
           var del=document.createElement("a");del.href="#";del.style.color="var(--err)";del.textContent="🗑 Usuń";del.onclick=(function(row,el){return function(ev){ev.preventDefault();confirmDelete(row,el)}})(r,bi);d.appendChild(del);
@@ -895,7 +1032,7 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
   }
   $("platRun").onclick=platRun;
   $("platStop").onclick=function(){platCancel=true;$("platStop").disabled=true;setTimeout(function(){$("platStop").disabled=false},800)};
-  var APP_VERSION="1.4.0", APP_DATE="2026-11-30";
+  var APP_VERSION="2.0.2", APP_DATE="2026-12-01";
   $("ver").textContent=APP_VERSION;$("verDate").textContent=APP_DATE.split("-").reverse().join(".");$("foot").title="Opublikowano: "+APP_DATE;
   var statsPushed=false, curPage="";
   function showPage(name){
@@ -922,6 +1059,10 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
 
   // ---------- historia wersji ----------
   var APP_CHANGELOG=[
+    {v:"2.0.2",d:"2026-12-01",Poprawki:["Filtry wyszukiwarki na tablecie w poziomie nie obcinają już nazw („Każda osoba”, „Każda ocena”).","Nagłówek na telefonie: przyciski mają odstęp od opisu."]},
+    {v:"2.0.1",d:"2026-12-01",Zmiany:["Strona tytułowa ma ilustrację (książki, rolka filmu i klaps) w kolorach wybranego motywu."]},
+    {v:"2.0.0",d:"2026-12-01",Nowe:["Strona tytułowa: na początku wybierasz bazę – „🎬 Filmy i seriale” albo „📚 Książki”. Przycisk „🏠 Wybór bazy” w nagłówku wraca do wyboru.","Baza książek – taka sama jak filmów: dodawanie, wyszukiwarka z filtrami, szybka ocena 1–10, lista „Do przeczytania” z losowaniem, cel roczny, wykresy, raporty i historia zmian.","W książkach oceniają trzy osoby: Aga, Michał i Pola (osobne oceny każdej osoby).","Wgranie listy książek z arkusza Excel (2021–2026, w tym książki Poli)."],Zmiany:["Filmy i seriale działają tak jak dotychczas – dane nie są mieszane z książkami."]},
+    {v:"1.4.1",d:"2026-11-30",Poprawki:["Karta „Gdzie obejrzeć” nie wyświetla się już na stronach „Historia wersji” oraz „Analizy, wykresy i raporty”."]},
     {v:"1.4.0",d:"2026-11-30",Nowe:["Przycisk „📡 Uzupełnij platformy”: aplikacja sprawdza w internecie (TMDB / JustWatch), na jakich platformach w Polsce można obejrzeć dany tytuł w abonamencie, i zapisuje to w rekordzie.","Przy tytule widać wszystkie platformy abonamentowe oraz datę ostatniego sprawdzenia (po najechaniu kursorem). Platformy są też uwzględniane w wyszukiwarce.","Ręcznie wpisane platformy nigdy nie są nadpisywane; automatycznie uzupełnione można odświeżać co 30 dni."]},
     {v:"1.3.1",d:"2026-11-30",Zmiany:["Formularz dodawania ma nagłówek „➕ Dodaj film lub serial”.","Strona „Analizy, wykresy i raporty”: czytelne nagłówki sekcji („📈 Wykresy”, „📑 Raporty i zestawienia”) oraz ikony i krótkie opisy przy każdym wykresie i tabeli."]},
     {v:"1.3.0",d:"2026-11-30",Nowe:["Przycisk „🆕 Co nowego” w nagłówku oraz strona „Historia wersji” (także z linku w stopce) – lista zmian w kolejnych wersjach aplikacji."]},
@@ -979,7 +1120,7 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
     var wyc={};rows.forEach(function(r){var y=wy(r);if(y)wyc[y]=(wyc[y]||0)+1});
     var wyl=Object.keys(wyc).map(Number).sort(function(a,b){return a-b}).map(function(y){return {label:"'"+String(y).slice(2),value:wyc[y]}});
     if(wyl.length)box.appendChild(vbars("📅 Obejrzane w kolejnych latach | liczba pozycji wg roku obejrzenia",wyl));
-    box.appendChild(hbars("🏠 Dom i kino | gdzie oglądacie",countBy(rows,function(r){return r.place}).map(function(i){return {label:i.label,value:i.value}})));
+    if(!BOOK)box.appendChild(hbars("🏠 Dom i kino | gdzie oglądacie",countBy(rows,function(r){return r.place}).map(function(i){return {label:i.label,value:i.value}})));
     var gdat=countG(rows).slice(0,6),pdat=countBy(rows,function(r){return r.platform}).slice(0,6);
     if(gdat.length)box.appendChild(hbars("🎭 Gatunki | najczęstsze",gdat));
     if(pdat.length)box.appendChild(hbars("📡 Platformy | najczęstsze",pdat));
@@ -1055,7 +1196,7 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
     var kv=el("div","kv4 ch");
     function tile(v,l){var t=el("div","stat");t.appendChild(el("b","",v));t.appendChild(el("span","",l));kv.appendChild(t)}
     tile(String(rows.length),"łącznie tytułów");
-    tile(dom+" / "+kino,"seanse dom / kino");
+    if(!BOOK)tile(dom+" / "+kino,"seanse dom / kino");
     tile(mr.length?f2(mean(mr)):"–","średnia ocena Michała (n="+mr.length+")");
     tile(ar.length?f2(mean(ar)):"–","średnia ocena Agi (n="+ar.length+")");
     tile(corr===null?"–":f2(corr).replace(/^(-?)0,/,"$10,"),"korelacja Pearsona (Michał vs Aga)");
@@ -1070,12 +1211,14 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
       return {y:y,c:[String(y),String(g.length),String(d),String(k),Math.round(k/g.length*100)+"%",sm===null?"–":f2(sm),m.length?f2(median(m)):"–",sa===null?"–":f2(sa),a.length?f2(median(a)):"–",(sm===null||sa===null)?"–":f2(sm-sa),String(p.length)],sm:sm,sa:sa,d:d,k:k}});
     trs.push({cls:"tot",c:["Razem / śr.",String(rows.length),String(dom),String(kino),Math.round(kino/rows.length*100)+"%",mr.length?f2(mean(mr)):"–",mr.length?f2(median(mr)):"–",ar.length?f2(mean(ar)):"–",ar.length?f2(median(ar)):"–",(mr.length&&ar.length)?f2(mean(mr)-mean(ar)):"–",String(pairs.length)]});
     var s1=el("div","ch");s1.appendChild(head("📆 Zestawienie roczne | liczba tytułów, dom vs kino i oceny Michała i Agi"));
-    s1.appendChild(rtable(["Rok","Liczba","Dom","Kino","% kino","Śr. M","Med. M","Śr. A","Med. A","Różn. (M−A)","Wspólne"],trs));
+    function dk(a){return BOOK?a.filter(function(x,i){return i<2||i>4}):a}
+    s1.appendChild(rtable(dk(["Rok","Liczba","Dom","Kino","% kino","Śr. M","Med. M","Śr. A","Med. A","Różn. (M−A)","Wspólne"]),trs.map(function(t){return BOOK?Object.assign({},t,{c:dk(t.c)}):t})));
     box.appendChild(s1);
     // wykresy roczne
     var yasc=ys.slice().sort(function(a,b){return a-b}),rowOf={};trs.forEach(function(t){if(t.y)rowOf[t.y]=t});
     var wrap=el("div","rcharts");
-    wrap.appendChild(yearChart("📊 Liczba tytułów wg roku | dom vs kino",yasc,[{name:"Dom",color:"var(--acc)",v:yasc.map(function(y){return rowOf[y].d})},{name:"Kino",color:"var(--acc2)",v:yasc.map(function(y){return rowOf[y].k})}],{kind:"bar",min:0,nice:true,step:20}));
+    if(BOOK)wrap.appendChild(yearChart("📊 Liczba książek wg roku | przeczytane w kolejnych latach",yasc,[{name:"Książki",color:"var(--acc)",v:yasc.map(function(y){return Number(rowOf[y].c[1])})}],{kind:"bar",min:0,nice:true,step:20}));
+    else wrap.appendChild(yearChart("📊 Liczba tytułów wg roku | dom vs kino",yasc,[{name:"Dom",color:"var(--acc)",v:yasc.map(function(y){return rowOf[y].d})},{name:"Kino",color:"var(--acc2)",v:yasc.map(function(y){return rowOf[y].k})}],{kind:"bar",min:0,nice:true,step:20}));
     wrap.appendChild(yearChart("📈 Średnie oceny w latach | Michał vs Aga",yasc,[{name:"Michał",color:"var(--acc)",v:yasc.map(function(y){return rowOf[y].sm})},{name:"Aga",color:"var(--acc2)",v:yasc.map(function(y){return rowOf[y].sa})}],{kind:"line",min:4,max:10,step:1}));
     box.appendChild(wrap);
     // 2 i 3
@@ -1162,7 +1305,7 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
       s8.appendChild(rtable(["Miejsce","Pozycji","Śr. (obie osoby)","Śr. Michał","Śr. Aga"],placeRows(fair,"")))}
     var kk=avgOf(place(fair.length?fair:rows,"Kino"),ovn),dd=avgOf(place(fair.length?fair:rows,"Dom"),ovn);
     if(kk&&dd){var dlt=kk.v-dd.v;s8.appendChild(el("p","rnote",Math.abs(dlt)<0.1?"Filmy z kina i z domu oceniacie praktycznie tak samo (różnica "+f2(dlt)+").":"Filmy z kina oceniacie średnio "+(dlt>0?"wyżej":"niżej")+" niż domowe o "+f2(Math.abs(dlt))+" pkt."))}
-    box.appendChild(s8);
+    if(!BOOK)box.appendChild(s8);
     // 9. filmy a seriale
     var s9=el("div","ch");s9.appendChild(head("📺 Filmy a seriale | udział seriali i średnie oceny"));
     function isS(r){return r.type==="Serial"}
@@ -1182,7 +1325,7 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
       s9.appendChild(el("p","rnote",(Math.abs(dd9)<0.1?"Filmy i seriale oceniacie praktycznie tak samo":"Seriale oceniacie średnio "+(dd9>0?"wyżej":"niżej")+" niż filmy o "+f2(Math.abs(dd9))+" pkt")+" ("+f2(sm2.v)+" vs "+f2(fm.v)+"). Osobno – "+per+"."))}
     var sy=tys.filter(function(y){return ty[y].length>=1});
     if(sy.length>=2)s9.appendChild(yearChart("📺 Udział seriali | % obejrzanych pozycji w roku",sy,[{name:"% seriali",color:"var(--acc)",v:sy.map(function(y){var g=ty[y];return Math.round(g.filter(isS).length/g.length*100)})}],{kind:"bar",min:0,nice:true,step:10}));
-    box.appendChild(s9);
+    if(!BOOK)box.appendChild(s9);
     // 10. kto z kim ogląda
     var s10=el("div","ch");s10.appendChild(head("👫 Kto z kim ogląda | razem czy osobno"));
     function who2(r){var v=r.viewers||[],m=v.indexOf(M)>=0,a=v.indexOf(A)>=0;return m&&a?"razem":(m?"M":(a?"A":"brak"))}
@@ -1342,7 +1485,7 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
     $("stMonthL").textContent="średnia ocena ("+rated.length+")";
     $("stYear").textContent=cy;
     $("stYearL").textContent="w roku "+y+(py?" (rok wcześniej: "+py+")":"");
-    $("stFilm").textContent=rows.filter(function(r){return r.type==="Film"}).length;
+    $("stFilm").textContent=BOOK?rows.length:rows.filter(function(r){return r.type==="Film"}).length;
     $("stSerial").textContent=rows.filter(function(r){return r.type==="Serial"}).length;
     renderGoal(cy,y);
   }
@@ -1424,7 +1567,7 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
     if(!list.length){var e=el("li","empty","Lista jest pusta – dopisz filmy i seriale, które chcecie obejrzeć.");e.style.display="block";ul.appendChild(e);return}
     list.forEach(function(w){
       var li=el("li",w.id===watchPick?"pick":"");li.dataset.id=w.id;
-      var t=el("div","wt");t.appendChild(document.createTextNode((w.type==="Serial"?"📺 ":"🎞 ")+w.title+(w.year>0?" ("+w.year+")":"")));
+      var t=el("div","wt");t.appendChild(document.createTextNode((BOOK?"📖 ":w.type==="Serial"?"📺 ":"🎞 ")+w.title+(w.year>0?" ("+w.year+")":"")));
       if(inLibrary(w))t.appendChild(el("small","","ℹ️ ten tytuł jest już w bibliotece"));
       var ok=el("button","","✅ Obejrzane");ok.type="button";ok.onclick=function(){watchToForm(w)};
       var del=el("button","","🗑");del.type="button";del.title="Usuń z listy";del.setAttribute("aria-label","Usuń z listy");
@@ -1718,7 +1861,14 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
     cn.onclick=function(){loadList()};
     bi.querySelectorAll("input").forEach(function(i){i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();sv.click()}})});
     [er,sv,cn].forEach(function(x){bi.appendChild(x)});
+    if(BOOK)bookHideEdit(bi);
     it.focus();
+  }
+  function bookHideEdit(bi){
+    var kids=Array.prototype.slice.call(bi.children);
+    kids.forEach(function(k,i){
+      if(k.tagName==="LABEL"&&/^(Numer sezonu|Platforma|Ocena Filmweb|Link Filmweb|Link IMDb|Rodzaj|Gdzie oglądane)/.test(k.textContent)){k.style.display="none";if(kids[i+1])kids[i+1].style.display="none"}
+    });
   }
   async function findAuthor(row){
     show("info","Szukam reżysera dla „"+row.title+"”…");
@@ -1732,7 +1882,7 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
     yr = yr || curYear();
     try{
       var r = await sample.json(
-        "Podaj reżysera filmu (dla serialu: twórcę) o tytule: „"+title+"”"+(yr?" z roku "+yr:"")+". Odpowiedz WYŁĄCZNIE obiektem JSON: " +
+        (BOOK?"Podaj autora książki o tytule: „"+title+"”":"Podaj reżysera filmu (dla serialu: twórcę) o tytule: „"+title+"”"+(yr?" z roku "+yr:""))+". Odpowiedz WYŁĄCZNIE obiektem JSON: " +
         "{\"found\":true|false,\"author\":\"Imię Nazwisko\",\"info\":\"krótkie dane: narodowość, lata życia, 1 zdanie\",\"year\":0,\"type\":\"film|serial\"}. " +
         "Jeśli nie jesteś pewien albo tytuł jest niejednoznaczny, zwróć {\"found\":false}. Nie zgaduj.",
         {modelTier:"quick"}
@@ -1888,7 +2038,38 @@ body.addOpen #openAdd{background:var(--card);color:var(--acc);border:1px solid v
   $("plat").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("check").click()}});
   $("cat").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("check").click()}});
   $("propNo").onclick=function(){finishPending(false)};
-  init();
+
+  function modeStore(v){try{if(v===null)sessionStorage.removeItem("bibliotekaMode");else if(v)sessionStorage.setItem("bibliotekaMode",v);else return sessionStorage.getItem("bibliotekaMode")||""}catch(e){}return ""}
+  var modeStarted=false;
+  function startMode(m){
+    if(modeStarted)return;modeStarted=true;
+    MODE=m;BOOK=(m==="ksiazki");PFX=BOOK?"k:":"";
+    modeStore(m);
+    document.body.classList.remove("landing");
+    document.body.classList.toggle("book",BOOK);
+    if(BOOK){
+      newType="Książka";
+      VIEWERS.length=0;["Aga","Michał","Pola"].forEach(function(v){VIEWERS.push(v)});
+      GROUPS=GROUPS0.filter(function(g){return g[0]!=="platform"&&g[0]!=="place"});
+      $("wType").innerHTML='<option value="Książka">Książka</option>';
+      document.title="Biblioteka książek";
+      try{document.querySelector('link[rel~="icon"]')}catch(e){}
+      startTx();
+    }
+    init();
+  }
+  function showLanding(){
+    modeStore(null);
+    try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+    location.reload();
+  }
+  $("pickFilm").onclick=function(){startMode("filmy")};
+  $("pickBook").onclick=function(){startMode("ksiazki")};
+  $("modeBtn").onclick=showLanding;
+  (function(){
+    var h=(location.hash||"").toLowerCase(), m=h==="#ksiazki"?"ksiazki":h==="#filmy"?"filmy":modeStore();
+    if(m==="ksiazki"||m==="filmy")startMode(m);
+  })();
 })();
 </script>
 </body>
